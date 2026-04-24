@@ -1,0 +1,207 @@
+:root {
+  --bg: #0a0806;
+  --bg-elev: #13100b;
+  --border: #2a2118;
+  --fg: #f0d9a0;
+  --fg-dim: #8a6f47;
+  --amber: #ffb347;
+  --amber-bright: #ffd48a;
+  --red: #e25822;
+  --green: #6eb67c;
+  --font-mono: "JetBrains Mono", "Menlo", "Consolas", ui-monospace, monospace;
+  --font-display: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 100vh;
+  letter-spacing: 0.01em;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at top, rgba(255, 179, 71, 0.04), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(226, 88, 34, 0.03), transparent 60%);
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--amber-bright);
+}
+
+.shell {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.bar {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--fg-dim);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 28px;
+  color: var(--amber-bright);
+  margin-bottom: 4px;
+}
+
+h2 {
+  font-size: 16px;
+  color: var(--amber);
+  margin: 32px 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.card {
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  margin: 16px 0;
+  background: var(--bg-elev);
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+.label {
+  color: var(--fg-dim);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.flag {
+  color: var(--green);
+  background: rgba(110, 182, 124, 0.08);
+  border-left: 2px solid var(--green);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  word-break: break-all;
+  margin: 12px 0;
+}
+
+.stamp {
+  display: inline-block;
+  border: 2px solid var(--red);
+  color: var(--red);
+  padding: 2px 8px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  transform: rotate(-2deg);
+  opacity: 0.85;
+}
+
+input,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--amber);
+}
+
+button {
+  cursor: pointer;
+  color: var(--amber);
+  border-color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: all 0.15s;
+}
+
+button:hover {
+  background: var(--amber);
+  color: var(--bg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.muted {
+  color: var(--fg-dim);
+}
+
+pre {
+  background: #000;
+  border: 1px solid var(--border);
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 12px;
+  color: var(--fg-dim);
+}
+
+.blink::after {
+  content: "_";
+  animation: blink 1s step-end infinite;
+  color: var(--amber);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
